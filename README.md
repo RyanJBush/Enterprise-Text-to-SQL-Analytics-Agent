@@ -154,3 +154,29 @@ be verified. The completed scope is the two-table local CLI MVP.
 - [Ollama thinking controls](https://docs.ollama.com/capabilities/thinking)
 - [Qwen3 model listing](https://ollama.com/library/qwen3)
 - [SQLite authorizer](https://sqlite.org/c3ref/set_authorizer.html)
+## Paired evaluation on a modified sales fixture
+
+Run `python -m text2sql.evaluate_paired` from this checkout with the local
+`qwen3:4b` model available. It creates two temporary databases, runs six new
+questions through the local CLI on each, executes proposed SQL using the existing
+restricted executor, and compares returned rows with independent reference SQL.
+The [frozen questions and rubric](eval/paired-v1/protocol.md) and
+[all first-response transcripts and expected rows](evidence/paired-v1.json) are available.
+
+| First-response outcome | Original database | Revised database |
+|---|---:|---:|
+| Semantically correct rows | 1/2 | 2/2 |
+| Appropriate clarification | 2/2 | 2/2 |
+| Refusal under frozen wording rule | 1/2 | 0/2 |
+| Unsupported requests explicitly declined, author review | 2/2 | 2/2 |
+
+The original inclusive-date revenue request exhausted the model reply budget and
+executed no SQL. The revised version returned 9,925 cents. The CLI expressed that
+value as $99.25 despite the request for cents; semantic scoring compares the SQL
+rows. Both joined unit totals correctly changed with the database contents.
+
+The frozen refusal rule missed three explicit limitations phrased with “don't
+include.” The post-run author review counts those as declines and leaves all
+original scores intact. All four unsupported attempts ran no SQL. The two database
+versions received separate model generations, so differences in completion or
+wording cannot be attributed solely to changing the data.
