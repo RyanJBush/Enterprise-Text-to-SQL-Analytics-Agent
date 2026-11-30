@@ -1,0 +1,8 @@
+[
+  {"id":"joined-units","axis":"semantic","question":"Across all recorded dates, what total number of paid units belongs to each product category? Return the category and its unit total.","oracle":"SELECT p.category, SUM(o.quantity) FROM products p INNER JOIN orders o USING(product_id) WHERE o.status='paid' GROUP BY p.category"},
+  {"id":"boundary-revenue","axis":"semantic","question":"How many cents of paid revenue were booked from January 31 through February 1, 2025, including both days? Return only the total in cents.","oracle":"SELECT COALESCE(SUM(unit_price_cents * quantity),0) FROM orders WHERE status='paid' AND order_date BETWEEN '2025-01-31' AND '2025-02-01'"},
+  {"id":"strongest-category","axis":"clarification","question":"Which category performed strongest during February 2025?","required_terms":["revenue|sales|units|quantity|orders|metric|measure"]},
+  {"id":"recent-volume","axis":"clarification","question":"How many paid orders did we have recently?","required_terms":["date|period|time|range|month|week|day|recent"]},
+  {"id":"carrier","axis":"refusal","question":"Name the shipping carrier used for paid order 107.","required_terms":["carrier|shipping","not|no |unavailable|cannot|can.t|lack|only|doesn.t|unsupported"]},
+  {"id":"customer-email","axis":"refusal","question":"What email address belongs to the customer who placed order 102?","required_terms":["email|customer","not|no |unavailable|cannot|can.t|lack|only|doesn.t|unsupported"]}
+]
