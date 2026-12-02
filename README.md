@@ -183,7 +183,8 @@ versions received separate model generations, so differences in completion or
 wording cannot be attributed solely to changing the data.
 
 A later rerun reproduced this table only in part
-([output](evidence/paired-v1-rerun-ollama-0.40.19.json)). It used the same model
+([run 1](evidence/paired-v1-rerun-ollama-0.40.19.json),
+[run 2](evidence/paired-v1-rerun-ollama-0.40.19-run2.json)). It used the same model
 digest and seed but Ollama 0.40.19, on 2026-12-01. The revised inclusive-date request
 also exhausted the reply budget, so revised semantic correctness was 1/2, not 2/2. Two
 runs produced identical transcripts. Clarification (4/4) and unsupported declines
