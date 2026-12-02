@@ -159,7 +159,8 @@ be verified. The completed scope is the two-table local CLI MVP.
 Run `python -m text2sql.evaluate_paired` from this checkout with the local
 `qwen3:4b` model available. It creates two temporary databases, runs six new
 questions through the local CLI on each, executes proposed SQL using the existing
-restricted executor, and compares returned rows with independent reference SQL.
+restricted executor, and compares returned rows with separately written reference SQL
+(same author, frozen before the run).
 The [frozen questions and rubric](eval/paired-v1/protocol.md) and
 [all first-response transcripts and expected rows](evidence/paired-v1.json) are available.
 
