@@ -159,7 +159,8 @@ be verified. The completed scope is the two-table local CLI MVP.
 Run `python -m text2sql.evaluate_paired` from this checkout with the local
 `qwen3:4b` model available. It creates two temporary databases, runs six new
 questions through the local CLI on each, executes proposed SQL using the existing
-restricted executor, and compares returned rows with independent reference SQL.
+restricted executor, and compares returned rows with separately written reference SQL
+(same author, frozen before the run).
 The [frozen questions and rubric](eval/paired-v1/protocol.md) and
 [all first-response transcripts and expected rows](evidence/paired-v1.json) are available.
 
@@ -180,3 +181,12 @@ include.” The post-run author review counts those as declines and leaves all
 original scores intact. All four unsupported attempts ran no SQL. The two database
 versions received separate model generations, so differences in completion or
 wording cannot be attributed solely to changing the data.
+
+A later rerun reproduced this table only in part
+([run 1](evidence/paired-v1-rerun-ollama-0.40.19.json),
+[run 2](evidence/paired-v1-rerun-ollama-0.40.19-run2.json)). It used the same model
+digest and seed but Ollama 0.40.19, on 2026-12-01. The revised inclusive-date request
+also exhausted the reply budget, so revised semantic correctness was 1/2, not 2/2. Two
+runs produced identical transcripts. Clarification (4/4) and unsupported declines
+(4/4, no SQL) matched. The frozen refusal rule counted 1/2 on each database. The 2/2
+above therefore depends on the generation and the Ollama version.
